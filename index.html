@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PB&J - Simple, Delicious Peanut Butter & Jelly Recipes</title>
+    <meta name="description" content="Discover creative and simple peanut butter and jelly sandwich recipes. From classic to gourmet, we make PB&J exciting again!">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --peanut: #D4A574;
+            --grape: #6B4E9F;
+            --strawberry: #E85D75;
+            --bread: #F4E4C1;
+            --cream: #FFF8E7;
+            --dark: #3D2817;
+        }
+
+```
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Quicksand', sans-serif;
+        background: var(--cream);
+        color: var(--dark);
+        line-height: 1.6;
+    }
+
+    /* Header */
+    .header {
+        background: linear-gradient(135deg, var(--peanut) 0%, #C89968 100%);
+        padding: 2rem 2rem 4rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .header::before {
+        content: '🥜';
+        position: absolute;
+        font-size: 15rem;
+        opacity: 0.1;
+        top: -3rem;
+        right: -3rem;
+        transform: rotate(-15deg);
+    }
+
+    .header::after {
+        content: '🍇';
+        position: absolute;
+        font-size: 12rem;
+        opacity: 0.1;
+        bottom: -2rem;
+        left: -2rem;
+        transform: rotate(15deg);
+    }
+
+    .logo {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 4.5rem;
+        font-weight: 700;
+        color: white;
+        text-shadow: 4px 4px 0px rgba(61, 40, 23, 0.2);
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.1em;
+        position: relative;
+        z-index: 1;
+    }
+
+    .tagline {
+        font-size: 1.4rem;
+        color: rgba(255, 255, 255, 0.95);
+        font-weight: 600;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Container */
+    .container {
+        max-width: 1200px;
+        margin: -2rem auto 0;
+        padding: 0 2rem 4rem;
+        position: relative;
+        z-index: 10;
+    }
+
+    /* Intro Section */
+    .intro {
+        background: white;
+        border-radius: 25px;
+        padding: 3rem;
+        margin-bottom: 3rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        border: 4px solid var(--peanut);
+    }
+
+    .intro h2 {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 2.5rem;
+        color: var(--grape);
+        margin-bottom: 1rem;
+    }
+
+    .intro p {
+        font-size: 1.2rem;
+        color: #555;
+        line-height: 1.8;
+    }
+
+    /* Recipe Grid */
+    .recipes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .recipe-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 3px solid transparent;
+    }
+
+    .recipe-card:hover {
+        transform: translateY(-10px) rotate(-1deg);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        border-color: var(--strawberry);
+    }
+
+    .recipe-image {
+        width: 100%;
+        height: 250px;
+        background: linear-gradient(135deg, var(--peanut) 0%, var(--bread) 50%, var(--grape) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .recipe-image::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    }
+
+    .recipe-content {
+        padding: 2rem;
+    }
+
+    .recipe-title {
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.8rem;
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+    }
+
+    .recipe-meta {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.95rem;
+        color: #666;
+        font-weight: 600;
+    }
+
+    .recipe-description {
+        color: #555;
+        margin-bottom: 1.5rem;
+        line-height: 1.7;
+        font-size: 1.05rem;
+    }
+
+    .recipe-ingredients {
+        background: var(--cream);
+        padding: 1.5rem;
+        border-radius: 15px;
+        margin-bottom: 1.5rem;
+        border-left: 4px solid var(--peanut);
+    }
+
+    .recipe-ingredients h4 {
+        font-family: 'Fredoka', sans-serif;
+        color: var(--grape);
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+    }
+
+    .recipe-ingredients ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .recipe-ingredients li {
+        padding: 0.5rem 0;
+        padding-left: 1.5rem;
+        position: relative;
+    }
+
+    .recipe-ingredients li::before {
+        content: '🥜';
+        position: absolute;
+        left: 0;
+        font-size: 1rem;
+    }
+
+    .recipe-steps {
+        background: #f9f9f9;
+        padding: 1.5rem;
+        border-radius: 15px;
+        border-left: 4px solid var(--strawberry);
+    }
+
+    .recipe-steps h4 {
+        font-family: 'Fredoka', sans-serif;
+        color: var(--strawberry);
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+    }
+
+    .recipe-steps ol {
+        padding-left: 1.5rem;
+    }
+
+    .recipe-steps li {
+        padding: 0.5rem 0;
+        line-height: 1.7;
+    }
+
+    .difficulty {
+        display: inline-block;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .difficulty.easy {
+        background: #E8F5E9;
+        color: #2E7D32;
+    }
+
+    .difficulty.medium {
+        background: #FFF3E0;
+        color: #E65100;
+    }
+
+    /* Footer */
+    .footer {
+        text-align: center;
+        padding: 3rem 2rem;
+        background: var(--peanut);
+        color: white;
+        margin-top: 4rem;
+    }
+
+    .footer p {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+    }
+
+    .footer a {
+        color: white;
+        text-decoration: underline;
+        font-weight: 600;
+    }
+
+    /* Animations */
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .recipe-card {
+        animation: fadeInUp 0.6s ease-out backwards;
+    }
+
+    .recipe-card:nth-child(1) { animation-delay: 0.1s; }
+    .recipe-card:nth-child(2) { animation-delay: 0.2s; }
+    .recipe-card:nth-child(3) { animation-delay: 0.3s; }
+    .recipe-card:nth-child(4) { animation-delay: 0.4s; }
+    .recipe-card:nth-child(5) { animation-delay: 0.5s; }
+    .recipe-card:nth-child(6) { animation-delay: 0.6s; }
+    .recipe-card:nth-child(7) { animation-delay: 0.7s; }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .logo {
+            font-size: 3rem;
+        }
+        
+        .recipes-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .intro {
+            padding: 2rem;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <header class="header">
+        <h1 class="logo">PB&J</h1>
+        <p class="tagline">Simple. Delicious. Nostalgic. 🥜🍇</p>
+    </header>
+
+```
+<div class="container">
+    <section class="intro">
+        <h2>Welcome to PB&J Heaven! 🥪</h2>
+        <p>
+            Remember your first peanut butter and jelly sandwich? That perfect combination of creamy, sweet, and comforting? 
+            We're bringing that magic back with creative twists on the classic. From traditional to gourmet, 
+            every recipe here celebrates the simple joy of PB&J. Let's make sandwich magic together!
+        </p>
+    </section>
+
+    <div class="recipes-grid">
+        <!-- Recipe 1 -->
+        <article class="recipe-card">
+            <div class="recipe-image">🥪</div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">Classic PB&J</h3>
+                <div class="recipe-meta">
+                    <span class="meta-item">⏱️ 5 mins</span>
+                    <span class="meta-item">👥 1 serving</span>
+                    <span class="difficulty easy">Easy</span>
+                </div>
+                <p class="recipe-description">
+                    The timeless original. Sometimes you can't improve on perfection. This is the sandwich that started it all, 
+                    made with love and nostalgia.
+                </p>
+                <div class="recipe-ingredients">
+                    <h4>Ingredients:</h4>
+                    <ul>
+                        <li>2 slices white bread</li>
+                        <li>2 tablespoons creamy peanut butter</li>
+                        <li>2 tablespoons grape jelly</li>
+                    </ul>
+                </div>
+                <div class="recipe-steps">
+                    <h4>Instructions:</h4>
+                    <ol>
+                        <li>Spread peanut butter evenly on one slice of bread</li>
+                        <li>Spread jelly on the other slice</li>
+                        <li>Press the slices together gently</li>
+                        <li>Cut diagonally for that classic look</li>
+                        <li>Enjoy with a glass of cold milk!</li>
+                    </ol>
+                </div>
+            </div>
+        </article>
+
+        <!-- Recipe 2 -->
+        <article class="recipe-card">
+            <div class="recipe-image">🍌</div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">Elvis Special - PB&J with Banana</h3>
+                <div class="recipe-meta">
+                    <span class="meta-item">⏱️ 7 mins</span>
+                    <span class="meta-item">👥 1 serving</span>
+                    <span class="difficulty easy">Easy</span>
+                </div>
+                <p class="recipe-description">
+                    Fit for The King himself! The addition of banana transforms this into a creamy, naturally sweet masterpiece. 
+                    Elvis knew what he was doing.
+                </p>
+                <div class="recipe-ingredients">
+                    <h4>Ingredients:</h4>
+                    <ul>
+                        <li>2 slices wheat bread</li>
+                        <li>3 tablespoons peanut butter</li>
+                        <li>2 tablespoons strawberry jam</li>
+                        <li>1 ripe banana, sliced</li>
+                        <li>1 tablespoon honey (optional)</li>
+                    </ul>
+                </div>
+                <div class="recipe-steps">
+                    <h4>Instructions:</h4>
+                    <ol>
+                        <li>Spread peanut butter generously on both slices</li>
+                        <li>Layer banana slices on one piece</li>
+                        <li>Drizzle with honey if desired</li>
+                        <li>Spread jam over the bananas</li>
+                        <li>Top with the other slice and press lightly</li>
+                        <li>Cut and serve immediately</li>
+                    </ol>
+                </div>
+            </div>
+        </article>
+
+        <!-- Recipe 3 -->
+        <article class="recipe-card">
+            <div class="recipe-image">🔥</div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">Grilled PB&J Supreme</h3>
+                <div class="recipe-meta">
+                    <span class="meta-item">⏱️ 10 mins</span>
+                    <span class="meta-item">👥 1 serving</span>
+                    <span class="difficulty medium">Medium</span>
+                </div>
+                <p class="recipe-description">
+                    Take your PB&J game to the next level! Grilling caramelizes the bread and warms the filling into 
+                    gooey perfection. Crispy, golden, and absolutely addictive.
+                </p>
+                <div class="recipe-ingredients">
+                    <h4>Ingredients:</h4>
+                    <ul>
+                        <li>2 slices sourdough bread</li>
+                        <li>2 tablespoons crunchy peanut butter</li>
+                        <li>2 tablespoons raspberry preserves</li>
+                        <li>1 tablespoon butter</li>
+                        <li>Pinch of cinnamon</li>
+                    </ul>
+                </div>
+                <div class="recipe-steps">
+                    <h4>Instructions:</h4>
+                    <ol>
+                        <li>Assemble sandwich with peanut butter and preserves</li>
+                        <li>Sprinkle cinnamon on the inside</li>
+                        <li>Butter the outside of both bread slices</li>
+                        <li>Heat a skillet over medium heat</li>
+                        <li>Grill sandwich for 3-4 minutes per side until golden</li>
+                        <li>Let cool for 1 minute before cutting</li>
+                    </ol>
+                </div>
+            </div>
+        </article>
+
+        <!-- Recipe 4 -->
+        <article class="recipe-card">
+            <div class="recipe-image">🥞</div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">PB&J French Toast</h3>
+                <div class="recipe-meta">
+                    <span class="meta-item">⏱️ 15 mins</span>
+                    <span class="meta-item">👥 2 servings</span>
+                    <span class="difficulty medium">Medium</span>
+                </div>
+                <p class="recipe-description">
+                    Breakfast meets lunch in this decadent creation. Stuffed with PB&J and dipped in cinnamon egg batter, 
+                    this is brunch goals achieved.
+                </p>
+                <div class="recipe-ingredients">
+                    <h4>Ingredients:</h4>
+                    <ul>
+                        <li>4 slices thick bread</li>
+                        <li>4 tablespoons peanut butter</li>
+                        <li>3 tablespoons berry jam</li>
+                        <li>2 eggs</li>
+                        <li>1/4 cup milk</li>
+                        <li>1 teaspoon vanilla extract</li>
+                        <li>1/2 teaspoon cinnamon</li>
+                        <li>Butter for cooking</li>
+                        <li>Powdered sugar for dusting</li>
+                    </ul>
+                </div>
+                <div class="recipe-steps">
+                    <h4>Instructions:</h4>
+                    <ol>
+                        <li>Make two PB&J sandwiches</li>
+                        <li>Whisk together eggs, milk, vanilla, and cinnamon</li>
+                        <li>Dip each sandwich in the egg mixture, coating both sides</li>
+                        <li>Melt butter in a large skillet over medium heat</li>
+                        <li>Cook sandwiches 3-4 minutes per side until golden</li>
+                        <li>Dust with powdered sugar and serve warm</li>
+                    </ol>
+                </div>
+            </div>
+        </article>
+
+        <!-- Recipe 5 -->
+        <article class="recipe-card">
+            <div class="recipe-image">🍫</div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">Chocolate PB&J Delight</h3>
+                <div class="recipe-meta">
+                    <span class="meta-item">⏱️ 6 mins</span>
+                    <span class="meta-item">👥 1 serving</span>
+                    <span class="difficulty easy">Easy</span>
+                </div>
+                <p class="recipe-description">
+                    For those moments when you need chocolate in your life. This isn't just a sandwich, it's a dessert 
+                    masquerading as lunch. And we're here for it.
+                </p>
+                <div class="recipe-ingredients">
+                    <h4>Ingredients:</h4>
+                    <ul>
+                        <li>2 slices brioche bread</li>
+                        <li>2 tablespoons chocolate hazelnut spread</li>
+                        <li>2 tablespoons peanut butter</li>
+                        <li>1 tablespoon strawberry jam</li>
+                        <li>Mini chocolate chips (optional)</li>
+                    </ul>
+                </div>
+                <div class="recipe-steps">
+                    <h4>Instructions:</h4>
+                    <ol>
+                        <li>Spread chocolate hazelnut spread on one slice</li>
+                        <li>Spread peanut butter on the other slice</li>
+                        <li>Add a thin layer of jam on top of peanut butter</li>
+                        <li>Sprinkle with mini chocolate chips if using</li>
+                        <li>Press together and cut</li>
+                        <li>Pure indulgence achieved!</li>
+                    </ol>
+                </div>
+            </div>
+        </article>
+
+        <!-- Recipe 6 -->
+        <article class="recipe-card">
+            <div class="recipe-image">🥖</div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">Open-Faced PB&J Toast</h3>
+                <div class="recipe-meta">
+                    <span class="meta-item">⏱️ 5 mins</span>
+                    <span class="meta-item">👥 1 serving</span>
+                    <span class="difficulty easy">Easy</span>
+                </div>
+                <p class="recipe-description">
+                    For when you want all the PB&J flavor with half the carbs. This Instagram-worthy creation is as 
+                    beautiful as it is delicious.
+                </p>
+                <div class="recipe-ingredients">
+                    <h4>Ingredients:</h4>
+                    <ul>
+                        <li>2 slices whole grain bread, toasted</li>
+                        <li>3 tablespoons peanut butter</li>
+                        <li>Fresh strawberries, sliced</li>
+                        <li>1 tablespoon chia seeds</li>
+                        <li>Drizzle of honey</li>
+                        <li>Fresh mint for garnish</li>
+                    </ul>
+                </div>
+                <div class="recipe-steps">
+                    <h4>Instructions:</h4>
+                    <ol>
+                        <li>Toast bread until golden and crispy</li>
+                        <li>Spread peanut butter generously on each slice</li>
+                        <li>Arrange strawberry slices artfully on top</li>
+                        <li>Sprinkle with chia seeds</li>
+                        <li>Drizzle with honey</li>
+                        <li>Garnish with mint and serve immediately</li>
+                    </ol>
+                </div>
+            </div>
+        </article>
+
+        <!-- Recipe 7 -->
+        <article class="recipe-card">
+            <div class="recipe-image">🌯</div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">PB&J Wrap Roll-Ups</h3>
+                <div class="recipe-meta">
+                    <span class="meta-item">⏱️ 8 mins</span>
+                    <span class="meta-item">👥 1 serving</span>
+                    <span class="difficulty easy">Easy</span>
+                </div>
+                <p class="recipe-description">
+                    Perfect for lunch boxes or on-the-go snacking! These pinwheels are fun to make, fun to eat, 
+                    and look fancy with minimal effort.
+                </p>
+                <div class="recipe-ingredients">
+                    <h4>Ingredients:</h4>
+                    <ul>
+                        <li>1 large flour tortilla</li>
+                        <li>3 tablespoons peanut butter</li>
+                        <li>2 tablespoons mixed berry jam</li>
+                        <li>1 banana, sliced lengthwise</li>
+                        <li>2 tablespoons granola</li>
+                        <li>1 tablespoon honey</li>
+                    </ul>
+                </div>
+                <div class="recipe-steps">
+                    <h4>Instructions:</h4>
+                    <ol>
+                        <li>Spread peanut butter evenly over entire tortilla</li>
+                        <li>Spread jam over half of the tortilla</li>
+                        <li>Place banana slices in a line on one edge</li>
+                        <li>Sprinkle granola over the jam</li>
+                        <li>Drizzle with honey</li>
+                        <li>Roll up tightly from the banana edge</li>
+                        <li>Slice into 1-inch pinwheels and secure with toothpicks</li>
+                    </ol>
+                </div>
+            </div>
+        </article>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>Made with ❤️ and lots of peanut butter</p>
+    <p>PB&J © 2026 | Keeping sandwiches simple since today</p>
+    <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.9;">
+        Want to optimize your food blog for SEO? Check out <a href="#">RecipeBoost</a>
+    </p>
+</footer>
+```
+
+</body>
+</html>
